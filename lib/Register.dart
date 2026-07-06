@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:test11/profile.dart';
+import 'package:test11/widgets.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({Key? key}) : super(key: key);
@@ -27,47 +28,73 @@ class _RegisterScreenState extends State<RegisterScreen> with SingleTickerProvid
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: Text("สร้างบัญชีผู้ใช้"),
+        title: const Text(
+          "สร้างบัญชีผู้ใช้",
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        iconTheme: const IconThemeData(color: Colors.white),
       ),
-      body: Container(
-        child: Padding(
-            padding: EdgeInsets.all(10.0),
-          child: Form(
-              key: formKey,
-              child:SingleChildScrollView(
+      body: BackgroundWrapper(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
+            child: GlassCard(
+              padding: 32.0,
+              child: Form(
+                key: formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text("E-mail", style: TextStyle(fontSize: 20)),
-                    TextFormField(
-                      keyboardType:  TextInputType.emailAddress,
+                    const Center(
+                      child: Text(
+                        "Join Us",
+                        style: TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
-                    SizedBox(
-                      height: 15,
-                    ),
-                    Text("Password", style: TextStyle(fontSize: 20)),
-                    TextFormField(
+                    const SizedBox(height: 32),
+                    StyledTextField(
+                      label: "E-mail",
+                      icon: Icons.email_rounded,
+                      keyboardType: TextInputType.emailAddress,
                       onSaved: (email) {
-                        profile.email = email!;
+                        profile.email = email ?? '';
                       },
+                    ),
+                    const SizedBox(height: 24),
+                    StyledTextField(
+                      label: "Password",
+                      icon: Icons.lock_rounded,
                       obscureText: true,
+                      onSaved: (password) {
+                        profile.password = password ?? '';
+                      },
                     ),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: (){
-                          {
-                        print(
-                          "email = ${profile.email} password = ${profile.password}");
-                        }
-                        },
-                        child: Text("ลงทะเบียน", style: TextStyle(fontSize: 20)),
+                    const SizedBox(height: 40),
+                    PrimaryButton(
+                      text: "ลงทะเบียน",
+                      icon: Icons.app_registration_rounded,
+                      onPressed: () {
+                        formKey.currentState?.save();
+                        print("email = ${profile.email} password = ${profile.password}");
+                        ScaffoldMessenger.of(context).showSnackBar(
+                           const SnackBar(content: Text('Registration successful (Mock)')),
+                        );
+                        Navigator.pop(context);
+                      },
                     ),
-                    )
-                    ],
+                  ],
                 ),
               ),
+            ),
           ),
         ),
       ),

@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:test11/profile.dart';
+import 'package:test11/widgets.dart';
 
-import ' Welcome.dart';
+import 'welcome.dart';
 
-class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({Key? key}) : super(key: key);
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({Key? key}) : super(key: key);
 
   @override
-  State<RegisterScreen> createState() => _RegisterScreenState();
+  State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _RegisterScreenState extends State<RegisterScreen> with SingleTickerProviderStateMixin {
+class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
 
   @override
@@ -26,52 +27,76 @@ class _RegisterScreenState extends State<RegisterScreen> with SingleTickerProvid
   }
   final formKey = GlobalKey<FormState>();
   Profile profile = Profile(email: '', password: '');
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: Text("สร้างบัญชีผู้ใช้"),
+        title: const Text(
+          "เข้าสู่ระบบ",
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        iconTheme: const IconThemeData(color: Colors.white),
       ),
-      body: Container(
-        child: Padding(
-          padding: EdgeInsets.all(10.0),
-          child: Form(
-            key: formKey,
-            child:SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text("E-mail", style: TextStyle(fontSize: 20)),
-                  TextFormField(
-                    keyboardType:  TextInputType.emailAddress,
-                  ),
-                  SizedBox(
-                    height: 15,
-                  ),
-                  Text("Password", style: TextStyle(fontSize: 20)),
-                  TextFormField(
-                    onSaved: (email) {
-                      profile.email = email!;
-                    },
-                    obscureText: true,
-                  ),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: (){
-                        {
-                          Navigator.pushReplacement(context,
-                          MaterialPageRoute(builder: (context){
+      body: BackgroundWrapper(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
+            child: GlassCard(
+              padding: 32.0,
+              child: Form(
+                key: formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Center(
+                      child: Text(
+                        "Welcome Back",
+                        style: TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 32),
+                    StyledTextField(
+                      label: "E-mail",
+                      icon: Icons.email_rounded,
+                      keyboardType: TextInputType.emailAddress,
+                      onSaved: (email) {
+                        profile.email = email ?? '';
+                      },
+                    ),
+                    const SizedBox(height: 24),
+                    StyledTextField(
+                      label: "Password",
+                      icon: Icons.lock_rounded,
+                      obscureText: true,
+                      onSaved: (password) {
+                        profile.password = password ?? '';
+                      },
+                    ),
+                    const SizedBox(height: 40),
+                    PrimaryButton(
+                      text: "ล็อกอิน",
+                      icon: Icons.login_rounded,
+                      onPressed: () {
+                        formKey.currentState?.save();
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(builder: (context) {
                             return WelcomeScreen();
                           })
-                          );
-                        }
-
+                        );
                       },
-                      child: Text("ล็อกอิน", style: TextStyle(fontSize: 20)),
                     ),
-                  )
-                ],
+                  ],
+                ),
               ),
             ),
           ),
